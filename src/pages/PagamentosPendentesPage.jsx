@@ -477,7 +477,29 @@ const PagamentosPendentesPage = () => {
       return;
     }
     const primeiro = String(item.nome || '').trim().split(/\s+/)[0];
-    const texto = `Olá${primeiro ? `, ${primeiro}` : ''}! Segue o link do grupo do WhatsApp dos acampantes do Metanoia: ${r.link}`;
+    // Texto emocionante aprovado pelo Patrick (19/11/2026). Mantém o nome só no começo, quando há.
+    const texto = [
+      `🔥 ALÔÔÔ, ACAMPANTE${primeiro ? ` ${primeiro.toUpperCase()}` : ''}! O METANOIA ESTÁ TE CHAMANDO! 🔥`,
+      '',
+      'A contagem regressiva para viver dias INESQUECÍVEIS já começou! ❤️‍🔥⛺',
+      '',
+      'Estamos preparando tudo com muito carinho e expectativa para aquilo que Deus vai fazer em nossas vidas nessa edição do METANOIA RADICAL! 🙌🏻',
+      '',
+      'E para você não ficar de fora de nenhuma novidade, criamos um GRUPO OFICIAL DOS ACAMPANTES NO WHATSAPP! 📲',
+      '',
+      'Por lá, vamos compartilhar informações importantes, orientações, avisos e tudo o que você precisa saber para o nosso acampamento!',
+      '',
+      '🚨 ENTÃO NÃO PERDE TEMPO!',
+      'Clique no link abaixo e entre agora no grupo:',
+      '',
+      `👉 ${r.link}`,
+      '',
+      'Prepare o coração, arrume as expectativas e venha com a gente! Porque o que Deus tem preparado vai muito além de um simples acampamento! 🔥',
+      '',
+      'METANOIA RADICAL ❤️‍🔥',
+      '',
+      'Mudar para amar com o amor de Jesus!',
+    ].join('\n');
     const url = linkWhatsApp(item.whatsapp, !!item.nacionalidade, texto);
     if (url) window.open(url, '_blank', 'noopener,noreferrer');
   };

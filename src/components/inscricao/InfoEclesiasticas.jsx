@@ -6,7 +6,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import FormSection from './FormSection';
 import IgrejaSelect from './IgrejaSelect';
 import CampoPastor from './CampoPastor';
-import { OUTRA_IGREJA, igrejaEhOutra, igrejaSeparaGrupoEEbd } from '@/constants/igrejas';
+import { OUTRA_IGREJA, IGREJA_DIVERSOS, igrejaEhOutra, igrejaSeparaGrupoEEbd } from '@/constants/igrejas';
 import { useOpcoesDeIgreja } from '@/hooks/useOpcoesDeIgreja';
 import { limparNomeSimples } from '@/utils/validacoesInscricao';
 import NotaPendencia from './NotaPendencia';
@@ -55,8 +55,13 @@ const InfoEclesiasticas = ({
   // OUTRA fica no FIM da lista, depois das extras: e a saida para quem nao
   // achou a igreja, nao a primeira coisa a considerar.
   const opcoesDeIgreja = useMemo(
-    () => [...parceiras, ...extras, ...(permiteOutra ? [OUTRA_IGREJA] : [])],
-    [parceiras, extras, permiteOutra]
+    () => [
+      // "84 - DIVERSOS" e opcao so do acampante: no cadastro do equipante nao aparece.
+      ...parceiras.filter((i) => !isEquipante || i !== IGREJA_DIVERSOS),
+      ...extras,
+      ...(permiteOutra ? [OUTRA_IGREJA] : []),
+    ],
+    [parceiras, extras, permiteOutra, isEquipante]
   );
 
   // --- EQUIPANTE LAYOUT (Conditional) ---

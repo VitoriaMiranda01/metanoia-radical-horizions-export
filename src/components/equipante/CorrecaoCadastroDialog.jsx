@@ -13,7 +13,7 @@ import CampoDataNascimento from '@/components/inscricao/CampoDataNascimento';
 import AreasDeTrabalho from '@/components/inscricao/AreasDeTrabalho';
 import CampoEspecialidadeSaude from '@/components/inscricao/CampoEspecialidadeSaude';
 import { problemaEspecialidade } from '@/constants/especialidadesSaude';
-import { NAO_CONGREGA, OUTRA_IGREJA, igrejaEhOutra } from '@/constants/igrejas';
+import { NAO_CONGREGA, OUTRA_IGREJA, IGREJA_DIVERSOS, igrejaEhOutra } from '@/constants/igrejas';
 import { NACIONALIDADES, bandeiraDoPais } from '@/constants/nacionalidades';
 import { useOpcoesDeIgreja } from '@/hooks/useOpcoesDeIgreja';
 import { completarMinhaInscricao } from '@/services/equipantesService';
@@ -102,7 +102,7 @@ const CorrecaoCadastroDialog = ({ equipanteId, dono, pendencias, antesDeRevelar 
   const [salvando, setSalvando] = useState(false);
 
   const opcoesDeIgreja = useMemo(
-    () => [...parceiras, ...extras, ...(permiteOutra ? [OUTRA_IGREJA] : []), NAO_CONGREGA],
+    () => [...parceiras.filter((i) => i !== IGREJA_DIVERSOS), ...extras, ...(permiteOutra ? [OUTRA_IGREJA] : []), NAO_CONGREGA],
     [parceiras, extras, permiteOutra]
   );
 

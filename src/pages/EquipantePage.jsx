@@ -43,7 +43,7 @@ import { getEquipanteWorkflow, getConfirmacaoPortaria } from '@/services/equipan
 import ConfirmacaoPortaria from '@/components/equipante/ConfirmacaoPortaria';
 import { lerSessao, salvarSessao, limparSessao } from '@/utils/sessaoInscricao';
 import { lerRascunho, salvarRascunho, apagarRascunho, aplicarRascunho } from '@/utils/rascunhoInscricao';
-import { igrejaEhOutra, igrejaSeparaGrupoEEbd } from '@/constants/igrejas';
+import { IGREJA_DIVERSOS, igrejaEhOutra, igrejaSeparaGrupoEEbd } from '@/constants/igrejas';
 import { useOpcoesDeIgreja } from '@/hooks/useOpcoesDeIgreja';
 import { liberacaoDeTesteValida, fetchJanelaDomingo } from '@/services/publicDataService';
 import VerificacaoCPF from '@/components/common/VerificacaoCPF';
@@ -82,7 +82,9 @@ const mapDbToFormData = (dbData) => {
     restricoesAlimentares: dbData.restricoes_alimentares || '',
 
     // Igreja
-    igreja: dbData.igreja || '',
+    // "84 - DIVERSOS" nao existe mais para equipante: a ficha antiga volta com
+    // a igreja em branco e a pessoa precisa escolher a de verdade.
+    igreja: dbData.igreja === IGREJA_DIVERSOS ? '' : (dbData.igreja || ''),
     igrejaOutra: dbData.igreja_outra || '',
     // e_pastor e boolean no banco, mas o campo na tela e uma LISTA de cargos.
     // Do boolean nao da para saber qual cargo era, entao a pessoa responde de

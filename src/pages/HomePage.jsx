@@ -267,7 +267,7 @@ const HomePage = () => {
                   <img loading="lazy" decoding="async" src="/images/serving-hands-bracelets.jpg" alt="Serving Hands with Bracelets" className="rounded-2xl shadow-2xl object-cover h-64 w-full transform translate-y-8" />
                   <img loading="lazy" decoding="async" src="/images/serving-2.jpg" alt="Serving 2" className="rounded-2xl shadow-2xl object-cover h-64 w-full" />
                 </div>
-                <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[30rem] h-[30rem] [background:radial-gradient(closest-side,rgba(22,163,74,0.2),transparent)] z-0"></div>
+                <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[30rem] h-[30rem] [background:radial-gradient(closest-side,rgba(22,163,74,0.2),transparent)] z-0 pointer-events-none" aria-hidden="true"></div>
               </FadeIn>
 
             </div>

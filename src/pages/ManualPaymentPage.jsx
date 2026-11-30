@@ -269,7 +269,7 @@ const ManualPaymentPage = () => {
                       <CheckCircle2 className="w-5 h-5 text-blue-400 shrink-0 mt-0.5" />
                       <div className="flex flex-col gap-1">
                         <span>Envie uma mensagem para nossa equipe através do link:</span>
-                        <a href="https://wa.me/5521978788267" target="_blank" rel="noopener noreferrer" className="text-emerald-400 hover:text-emerald-300 underline inline-flex items-center gap-1 transition-colors font-medium">
+                        <a href="https://wa.me/5521999000708" target="_blank" rel="noopener noreferrer" className="text-emerald-400 hover:text-emerald-300 underline inline-flex items-center gap-1 transition-colors font-medium">
                           Falar com a equipe no WhatsApp <ExternalLink className="w-3 h-3" />
                         </a>
                       </div>

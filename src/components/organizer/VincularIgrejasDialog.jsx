@@ -64,7 +64,7 @@ const VincularIgrejasDialog = ({ conta, contas, vinculos, onFechar, onSalvo }) =
       toast({
         title: 'Igrejas atualizadas',
         description: marcadas.length
-          ? `A conta ${conta.codigo} agora responde também por ${marcadas.length} ${marcadas.length === 1 ? 'igreja' : 'igrejas'}.`
+          ? `A conta ${conta.codigo} agora forma um grupo com ${marcadas.length} ${marcadas.length === 1 ? 'igreja' : 'igrejas'}: cada uma vê todas.`
           : `A conta ${conta.codigo} responde só pela própria igreja.`,
         className: 'bg-green-600 text-white',
       });
@@ -87,8 +87,8 @@ const VincularIgrejasDialog = ({ conta, contas, vinculos, onFechar, onSalvo }) =
           </DialogTitle>
           <DialogDescription className="text-gray-400 text-sm">
             {conta?.nome}{responsavel ? <> · <span className="text-gray-200">{responsavel}</span></> : null}.
-            {' '}Quem entra com o código <strong className="text-white">{conta?.codigo}</strong> passa a ver e aprovar
-            também as inscrições das igrejas marcadas, com a mesma senha.
+            {' '}A conta <strong className="text-white">{conta?.codigo}</strong> e as igrejas marcadas formam um grupo:
+            quem entra com o código de qualquer uma delas vê e aprova as inscrições de todas.
           </DialogDescription>
         </DialogHeader>
 

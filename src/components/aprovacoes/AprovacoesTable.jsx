@@ -24,6 +24,7 @@ import InscricaoCard from '@/components/aprovacoes/InscricaoCard';
 import { naoCongrega, nomeDaIgreja } from '@/constants/igrejas';
 import { resumoGrupoEEbd } from '@/utils/grupoCuidadoEbd';
 import { casaBusca } from '@/utils/busca';
+import { agruparPorIgreja, tituloDoGrupo } from '@/utils/grupoIgrejas';
 import { FiltroOcorrencias } from '@/components/common/MarcaOcorrencia';
 import { useOcorrencias } from '@/hooks/useOcorrencias';
 import NomeComBandeira from '@/components/common/NomeComBandeira';
@@ -160,7 +161,9 @@ const AprovacoesTable = ({
   onLiberarMenor,
   contextoMenores,
   // Observacao da aprovacao (20261109b): (id, dados) depois de salvar.
-  onObservacao
+  onObservacao,
+  // Pastor de mais de uma igreja: o grupo dele, a igreja do login primeiro.
+  grupoIgrejas
 }) => {
   const { isParceiro } = useAuth();
   const [observacaoDe, setObservacaoDe] = useState(null); // id da linha
@@ -263,7 +266,12 @@ const AprovacoesTable = ({
   }, [dados, filters, searchTerm, soOcorrencias, ocorrencias.total]);
 
   // A lista filtrada, na ordem escolhida na seta do cabecalho.
-  const filteredData = useMemo(() => ordenarLista(filtrados, ordem, getColumnValue), [filtrados, ordem]);
+  // Parceiro com varias igrejas: as fichas ficam separadas por igreja (a do
+  // login primeiro) e a seta ordena dentro de cada uma.
+  const filteredData = useMemo(
+    () => agruparPorIgreja(ordenarLista(filtrados, ordem, getColumnValue), grupoIgrejas),
+    [filtrados, ordem, grupoIgrejas]
+  );
 
   // Pagina a lista JA filtrada -- busca e filtros seguem valendo sobre tudo.
   const paginacao = usePaginacao(filteredData, 10);
@@ -377,9 +385,14 @@ const AprovacoesTable = ({
                   )}
                 </div>
               ) : (
-                paginacao.itensDaPagina.map((inscricao) => (
+                paginacao.itensDaPagina.map((inscricao, indice, pagina) => {
+                  const titulo = tituloDoGrupo(pagina, indice, grupoIgrejas);
+                  return (
+                  <React.Fragment key={inscricao.id}>
+                  {titulo && (
+                    <p className="rounded-md border border-sky-500/30 bg-sky-500/10 px-3 py-2 text-sm font-semibold text-sky-100">{titulo}</p>
+                  )}
                   <InscricaoCard
-                    key={inscricao.id}
                     inscricao={inscricao}
                     statusBadge={getStatusBadge(inscricao.status)}
                     onSelect={onSelect}
@@ -393,7 +406,9 @@ const AprovacoesTable = ({
                     onLiberarMenor={onLiberarMenor}
                     onObservacao={onObservacao}
                   />
-                ))
+                  </React.Fragment>
+                  );
+                })
               )}
             </div>
 
@@ -454,8 +469,18 @@ const AprovacoesTable = ({
                       </TableCell>
                     </TableRow>
                   ) : (
-                    paginacao.itensDaPagina.map((inscricao) => (
-                      <TableRow key={inscricao.id} className="hover:bg-white/5 transition-colors border-white/10 group">
+                    paginacao.itensDaPagina.map((inscricao, indice, pagina) => {
+                      const titulo = tituloDoGrupo(pagina, indice, grupoIgrejas);
+                      return (
+                      <React.Fragment key={inscricao.id}>
+                      {titulo && (
+                        <TableRow className="hover:bg-transparent border-white/10">
+                          <TableCell colSpan={visibleColumns.filter((c) => c !== 'nome').length + 2} className="bg-sky-950 py-2">
+                            <span className="sticky left-4 text-sm font-semibold text-sky-100">{titulo}</span>
+                          </TableCell>
+                        </TableRow>
+                      )}
+                      <TableRow className="hover:bg-white/5 transition-colors border-white/10 group">
                         <TableCell className="text-white font-medium sticky left-0 z-10 bg-black group-hover:bg-neutral-900">
                           {/* O mesmo alerta que o card do celular mostra por
                               extenso. Aqui ele vira um sinal na coluna do
@@ -561,7 +586,9 @@ const AprovacoesTable = ({
                           </div>
                         </TableCell>
                       </TableRow>
-                    ))
+                      </React.Fragment>
+                      );
+                    })
                   )}
                 </TableBody>
               </Table>

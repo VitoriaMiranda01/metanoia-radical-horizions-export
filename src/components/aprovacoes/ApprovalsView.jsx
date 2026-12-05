@@ -22,6 +22,8 @@ const ApprovalsView = ({
   const { toast } = useToast();
   const { isParceiro, isOrganizador, igrejaUser } = useAuth();
   const [inscricoes, setInscricoes] = useState([]);
+  // Grupo do pastor parceiro [{ codigo, nome }], a igreja do login primeiro.
+  const [grupoIgrejas, setGrupoIgrejas] = useState([]);
   const [selectedInscricao, setSelectedInscricao] = useState(null);
   const [inscricaoParaCancelar, setInscricaoParaCancelar] = useState(null);
   // Pendente que vai mudar para "Só Domingo" (ou voltar para todos os dias).
@@ -126,14 +128,17 @@ const ApprovalsView = ({
       // Parceiro sem codigo de igreja nao ve nada (nunca "tudo"): quem ve
       // todas as igrejas e so o organizador. O banco ja barra por RLS
       // (policy "parceiro ve so a propria igreja"); isto e a segunda trava.
-      // Pastor de mais de uma igreja (19/10/2026): a conta pode responder
-      // tambem por igrejas vinculadas -- a lista vem do servidor; sem ela,
-      // so a da propria conta.
+      // Pastor de mais de uma igreja (19/10/2026): quem entra com qualquer
+      // codigo do grupo ve o grupo inteiro (05/12/2026) -- a lista vem do
+      // servidor; sem ela, so a da propria conta.
       if (isParceiro) {
         let codigos = igrejaUser?.codigo ? [String(igrejaUser.codigo)] : [];
         try {
           const minhas = await minhasIgrejasParceiro();
-          if (Array.isArray(minhas) && minhas.length) codigos = minhas.map((i) => String(i.codigo));
+          if (Array.isArray(minhas) && minhas.length) {
+            codigos = minhas.map((i) => String(i.codigo));
+            setGrupoIgrejas(minhas);
+          }
         } catch { /* fica so a propria igreja */ }
         mappedEquipantes = mappedEquipantes.filter(e => e.igreja && codigos.some((c) => e.igreja.startsWith(`${c} - `)));
         // Areas pedidas e pagamento nao chegam as telas do parceiro (ele ainda
@@ -542,6 +547,7 @@ const ApprovalsView = ({
         <TabsContent value="pendentes">
           <AprovacoesTable
             dados={pendentesFiltered}
+            grupoIgrejas={grupoIgrejas}
             titulo="Inscrições Pendentes"
             onSelect={setSelectedInscricao}
             onAprovar={aprovarInscricao}
@@ -561,6 +567,7 @@ const ApprovalsView = ({
         <TabsContent value="aprovadas">
            <AprovacoesTable
             dados={aprovadasFiltered}
+            grupoIgrejas={grupoIgrejas}
             titulo="Inscrições Aprovadas"
             onSelect={setSelectedInscricao}
             onAprovar={aprovarInscricao}
@@ -578,6 +585,7 @@ const ApprovalsView = ({
         <TabsContent value="rejeitadas">
           <AprovacoesTable
             dados={rejeitadasFiltered}
+            grupoIgrejas={grupoIgrejas}
             titulo="Inscrições Negadas"
             onSelect={setSelectedInscricao}
             onAprovar={aprovarInscricao}

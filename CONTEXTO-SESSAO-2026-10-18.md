@@ -1,4 +1,4 @@
-# Contexto — Metanoia Radical Serra (atualizado 19/11/2026)
+# Contexto — Metanoia Radical Serra (atualizado 07/12/2026)
 
 Leia este arquivo primeiro. Estado atual no topo; mapa do que existe, por assunto, embaixo.
 
@@ -13,6 +13,7 @@ Leia este arquivo primeiro. Estado atual no topo; mapa do que existe, por assunt
 - Ao terminar cada tarefa: atualizar este arquivo e avisar que pode dar `/clear`. Pedidos novos: sugerir modelo/esforço (ver memória).
 
 ## Estado do evento
+- **"RADICAL 36" retirado do cadastro de acampante** (07/12, commit 76b88b5, migration **20261207a nos dois bancos**). Era uma opção fixa no código (sem código de igreja, fora de "Todas as igrejas cadastradas"); saiu do formulário e do Editar ficha. A linha em `limites_igrejas` ficou com **0 fichas e 📌 fixo** de propósito: **não apagar**, sem linha o nome ficaria sem limite para página antiga em cache. Para ex-acampantes vale a igreja cadastrada **173 - RADICAL 38** (3 inscritos no oficial em 07/12). No teste há 10 fichas fictícias antigas com "RADICAL 36". **Tela do formulário não vista** (inscrições de acampante encerradas no teste).
 - **Grupo de igrejas nos dois sentidos** (05/12, migration 20261205a nos DOIS bancos, commit a47a8e9, **conferido no ar**). Quem entra com qualquer código do grupo (principal ou vinculada) vê/aprova todas; a do login vem primeiro e as outras abaixo com título (`utils/grupoIgrejas.js`). Regra em `igrejas_do_parceiro`. Grupos hoje: 156+198, 17+18+19+20, 55+151, 139+68, 166+26. A 156 não tem primeiro acesso registrado.
 - **Regra dos números de WhatsApp** (30/11, Patrick): **tudo que é financeiro vai para 21 99476-4832** (trocado em 05/12 no lugar do 99900-0708, commit 4d5f1e4, **conferido no ar**; hoje só o link do pagamento manual, `ManualPaymentPage.jsx`, número fixo no arquivo, não usa `contato.js`); o resto (botão e rodapé da home, `constants/contato.js`) vai para a Secretaria 21 97878-8267.
 - **Novo número da Secretaria no botão de WhatsApp da home** (30/11, só texto, commit cf0b7ef, **conferido no ar** (`index-BpJl1yID.js`)). O botão flutuante (antes Victória, 96828-6857) agora abre **21 97878-8267** (Secretaria Metanoia Radical Serra). No mesmo dia, o **WhatsApp da organização/equipe** (era 99900-0708) passou para o **mesmo 97878-8267** (`constants/contato.js`: privacidade, termos, pedido de senha do parceiro; e pagamento manual). O link do rodapé "Metanoia Radical Serra" (era 97937-1559) também passou para ele (30/11); os três usam o 97878-8267. Obs.: `npm run build` no Windows sai sem rodar o Vite (`|| true &&` no script); usar `npx vite build`.

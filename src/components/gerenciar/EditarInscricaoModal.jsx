@@ -8,7 +8,7 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useToast } from '@/components/ui/use-toast';
 import IgrejaSelect from '@/components/inscricao/IgrejaSelect';
-import { IGREJA_DIVERSOS, IGREJA_RADICAL_36, OUTRA_IGREJA, igrejaEhOutra, igrejaSeparaGrupoEEbd } from '@/constants/igrejas';
+import { IGREJA_DIVERSOS, OUTRA_IGREJA, igrejaEhOutra, igrejaSeparaGrupoEEbd } from '@/constants/igrejas';
 import { useOpcoesDeIgreja } from '@/hooks/useOpcoesDeIgreja';
 import usePastorDoQuadro from '@/hooks/usePastorDoQuadro';
 import { toBoolean } from '@/utils/formatters';
@@ -212,8 +212,7 @@ const EditarInscricaoModal = ({ inscricao, onClose, onSave, avisoDoGrupo, vinc, 
     [parceiras, extras, permiteOutra, form.igreja]
   );
   const opcoesResponsavelAcampante = useMemo(
-    () => [...parceiras.filter((i) => i !== IGREJA_DIVERSOS || permiteDiversos || form.admin_responsavel === IGREJA_DIVERSOS),
-      IGREJA_RADICAL_36],
+    () => parceiras.filter((i) => i !== IGREJA_DIVERSOS || permiteDiversos || form.admin_responsavel === IGREJA_DIVERSOS),
     [parceiras, permiteDiversos, form.admin_responsavel]
   );
 

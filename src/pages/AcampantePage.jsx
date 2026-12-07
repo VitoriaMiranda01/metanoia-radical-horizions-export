@@ -43,7 +43,7 @@ import { problemaTelefone } from '@/utils/telefone';
 import { fetchLimitesIgrejas, fetchOcupacaoIgrejasAcampantes } from '@/services/limitesIgrejasService';
 import ComunicadoOcorrencia from '@/components/inscricao/ComunicadoOcorrencia';
 import { comunicadoDoCpf } from '@/services/ocorrenciasService';
-import { IGREJA_RADICAL_36, IGREJA_DIVERSOS } from '@/constants/igrejas';
+import { IGREJA_DIVERSOS } from '@/constants/igrejas';
 import { useOpcoesDeIgreja } from '@/hooks/useOpcoesDeIgreja';
 import { liberacaoDeTesteValida, acampanteTemFichaAnterior, fichaAcampanteParaReinscricao, acampanteJaParticipou } from '@/services/publicDataService';
 
@@ -120,8 +120,8 @@ const AcampantePage = () => {
 
   // Desabilita, no seletor de "Igreja Responsável pela Inscrição", as
   // igrejas que ja usaram as fichas liberadas (limites_igrejas; desde
-  // 13/11/2026 igreja cadastrada sem numero = 0 fichas, e RADICAL 36, que
-  // nao e igreja, so tem limite se houver linha para ela). Calculado uma vez ao carregar a pagina -- e so uma
+  // 13/11/2026 igreja cadastrada sem numero = 0 fichas).
+  // Calculado uma vez ao carregar a pagina -- e so uma
   // cortesia de UX (evita a pessoa preencher tudo e so descobrir no envio);
   // a garantia de verdade contra ultrapassar o limite fica no banco (ver
   // migration schema-update-20260907-limite-acampantes-por-igreja.sql).
@@ -134,11 +134,8 @@ const AcampantePage = () => {
         ]);
 
         const esgotadas = new Set();
-        [...igrejasDoBanco, IGREJA_RADICAL_36].forEach(igreja => {
-          const limite = excecoes[igreja] !== undefined
-            ? excecoes[igreja]
-            : (igreja === IGREJA_RADICAL_36 ? null : 0);
-          if (limite === null || limite === undefined) return;
+        igrejasDoBanco.forEach(igreja => {
+          const limite = excecoes[igreja] ?? 0;
           const ocupados = ocupacao[igreja] || 0;
           if (ocupados >= limite) esgotadas.add(igreja);
         });

@@ -422,7 +422,7 @@ export const criarInscricao = async (formData, tipo, chaveTeste = null) => {
  *
  * Agora quem grava e o servidor, e so o que ele aceita: 'pix' ou 'manual', e
  * apenas enquanto a inscricao ainda estiver pendente. O status do pagamento
- * NAO e mais tocado aqui -- quem confirma pagamento e o webhook do Sicoob ou
+ * NAO e mais tocado aqui -- quem confirma pagamento e o webhook do banco ou
  * um organizador.
  */
 export const atualizarStatusPagamento = async (idInscricao, tipo, status, metodo, idTransacao, dono = {}) => {

@@ -190,7 +190,7 @@ export const confirmarPagamentoManual = async (tipo, id, valor, cupom, meio) =>
 // Rede de seguranca de pagamento (Etapa 3 do Passo 2)
 //
 // Regra definida com a organizacao: "sempre que pagar precisa liberar, nunca
-// pode ficar como pendente". Como nao consultamos o Sicoob ativamente, a
+// pode ficar como pendente". Como nao consultamos o banco ativamente, a
 // garantia e operacional -- o organizador precisa CONSEGUIR VER o que travou
 // e liberar na mao. Antes disso, a tela so mostrava pagamento manual/isento,
 // entao um PIX travado nao aparecia em lugar nenhum.
@@ -208,7 +208,7 @@ export const estaQuitada = (status) =>
  * pagou em dinheiro/deposito ou foi isentado.
  *
  * Ate 2026-09-11 esta funcao trazia TODAS as nao quitadas, qualquer metodo,
- * para pegar tambem o PIX que travasse (pago no Sicoob mas nao liberado por
+ * para pegar tambem o PIX que travasse (pago no banco mas nao liberado por
  * falha no webhook). Voltou a filtrar por metodo aqui -- pedido da usuaria
  * em 2026-09-15, porque a aba passou a mostrar todo mundo, nao so quem
  * precisa de confirmacao manual. O PIX travado continua coberto: e

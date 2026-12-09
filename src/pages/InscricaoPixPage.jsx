@@ -10,7 +10,7 @@ import { Button } from '@/components/ui/button';
 import { useToast } from '@/components/ui/use-toast';
 import { motion } from 'framer-motion';
 import { Loader2, Copy, QrCode, CheckCircle2, AlertCircle, ArrowLeft, Tag } from 'lucide-react';
-import { gerarPixSicoob } from '@/services/sicoobService';
+import { gerarCobrancaPix } from '@/services/pixService';
 import { QRCodeSVG } from 'qrcode.react';
 import { validateCPF } from '@/utils/validation';
 import { formatCPF } from '@/utils/formatters';
@@ -80,7 +80,7 @@ const InscricaoPixPage = () => {
   // parada para sempre. A pessoa pagava, nada mudava, e ela nao tinha como
   // saber se deu certo -- so restava entrar em contato com a organizacao.
   //
-  // Quem confirma de verdade e o webhook do Sicoob; aqui so consultamos o
+  // Quem confirma de verdade e o webhook do banco; aqui so consultamos o
   // resultado. Pergunta a cada 5 segundos e para assim que resolver.
   useEffect(() => {
     const txid = pixData?.txid;
@@ -382,7 +382,7 @@ const InscricaoPixPage = () => {
     try {
       const valorCentavos = Math.round(finalValue * 100);
       const descricao = `Inscrição Metanoia Radical - ${formData.nome}`;
-      const data = await gerarPixSicoob(
+      const data = await gerarCobrancaPix(
         valorCentavos, 
         descricao, 
         formData.cpf.replace(/\D/g, ''), 
@@ -819,7 +819,7 @@ const InscricaoPixPage = () => {
                 </>)}
 
                 {/* Ambiente de teste: o PIX e ficticio; este botao faz o que o
-                    aviso do Sicoob faz no oficial (services/ambiente.js). */}
+                    aviso do banco faz no oficial (services/ambiente.js). */}
                 {emTeste() && pixData?.txid && (
                   <div className="max-w-md mx-auto rounded-lg border border-orange-500/50 bg-orange-500/10 p-4 space-y-2">
                     <p className="text-sm text-orange-200">

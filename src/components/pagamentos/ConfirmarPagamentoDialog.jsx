@@ -19,7 +19,7 @@ import { cuponsDoPagamento } from '@/services/paymentService';
  * no CARTAO -- o financeiro precisa disso para conferir o caixa. Sem escolher,
  * nao confirma (nenhum vem marcado de proposito). 18/10/2026: terceira opcao,
  * PIX recebido direto e conferido a mao (meio 'pix', metodo continua 'manual'
- * -- separado do PIX automatico do Sicoob).
+ * -- separado do PIX automatico do banco).
  */
 const MEIOS = [
   { valor: 'dinheiro', rotulo: 'Dinheiro', Icone: Banknote },

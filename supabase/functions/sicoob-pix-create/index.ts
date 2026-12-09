@@ -297,9 +297,17 @@ Deno.serve(async (req: Request) => {
     // Sem CPF e sem nome no log.
     console.log(`[pix] gerando cobranca tipo=${tipo} valor=${valorFinal.toFixed(2)}`);
 
+    // Segredo compartilhado com o backend (09/12/2026). Enquanto o secret
+    // PIX_BACKEND_SECRET nao existir, o cabecalho nao vai e o backend segue
+    // aceitando sem ele -- a ordem de ligar esta no README do backend.
+    const segredoBackend = Deno.env.get("PIX_BACKEND_SECRET");
     const resposta = await fetch(BACKEND_URL, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+        ...(segredoBackend ? { "x-metanoia-secret": segredoBackend } : {}),
+      },
       body: JSON.stringify({
         nome: nomePagador,
         cpf: cpfFormatado,

@@ -678,7 +678,7 @@ const InscricaoDetalhesModal = ({ inscricao, onClose, onEditar, onObservacao }) 
                 <p className="text-white font-medium">{displayValue(inscricao.metodo_pagamento)}</p>
               </div>
               <div className="bg-white/5 p-3 rounded-md">
-                <span className="text-sm text-gray-400 block mb-1">ID Transação Sicoob:</span>
+                <span className="text-sm text-gray-400 block mb-1">ID da transação Pix:</span>
                 <p className="text-white font-medium">{displayValue(inscricao.id_transacao_sicoob)}</p>
               </div>
               <div className="bg-white/5 p-3 rounded-md">

@@ -1,6 +1,6 @@
 import { supabase } from '@/services/supabaseClient';
 
-const ERRO_GENERICO = 'Falha de conexão com gateway Sicoob. Tente novamente.';
+const ERRO_GENERICO = 'Falha de conexão com o serviço de pagamento. Tente novamente.';
 
 /**
  * Le a mensagem que a Edge Function devolveu.
@@ -24,7 +24,7 @@ const mensagemDoErro = async (error) => {
   return ERRO_GENERICO;
 };
 
-export const gerarPixSicoob = async (
+export const gerarCobrancaPix = async (
   valor,
   descricao,
   cpf,
@@ -71,7 +71,7 @@ export const gerarPixSicoob = async (
       coupon_code: data.cupom_aplicado ?? coupon_code
     };
   } catch (err) {
-    console.error('sicoobApi - gerarPixSicoob', err?.message || err, { tipoInscricao, inscricao_id });
+    console.error('pixService - gerarCobrancaPix', err?.message || err, { tipoInscricao, inscricao_id });
     throw new Error(err?.message || ERRO_GENERICO);
   }
 };

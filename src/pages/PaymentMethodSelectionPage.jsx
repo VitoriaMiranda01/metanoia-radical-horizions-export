@@ -18,7 +18,7 @@ const PaymentMethodSelectionPage = () => {
     return <Navigate to="/" replace />;
   }
 
-  // PIX exige CPF válido (é repassado direto pra API do Sicoob pra gerar a
+  // PIX exige CPF válido (é repassado direto pra API Pix do banco pra gerar a
   // cobrança), então quem se inscreveu sem CPF (documento estrangeiro) só
   // pode pagar pela opção manual.
   const hasCpf = !!location.state?.cpf;

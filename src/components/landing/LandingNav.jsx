@@ -101,7 +101,7 @@ const LandingNav = () => {
                 Atendimento
               </a>
                <a 
-                href="https://instagram.com" 
+                href="https://www.instagram.com/metanoiaradicalserra" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="flex items-center space-x-2 text-gray-300 hover:text-white"

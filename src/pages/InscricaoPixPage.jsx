@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet';
 import { useLocation, useNavigate } from 'react-router-dom';
 import Layout from '@/components/Layout';
+import { LinkFinanceiro } from '@/components/common/AtendimentoWhatsApp';
 import BotaoGrupoAcampantes from '@/components/inscricao/BotaoGrupoAcampantes';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -865,6 +866,8 @@ const InscricaoPixPage = () => {
             </Card>
           </motion.div>
         )}
+
+        <LinkFinanceiro className="mt-8" />
       </div>
     </Layout>
   );

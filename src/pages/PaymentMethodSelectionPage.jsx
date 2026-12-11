@@ -2,6 +2,7 @@ import React from 'react';
 import { Helmet } from 'react-helmet';
 import { useLocation, useNavigate, Navigate } from 'react-router-dom';
 import Layout from '@/components/Layout';
+import { LinkFinanceiro } from '@/components/common/AtendimentoWhatsApp';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { motion } from 'framer-motion';
@@ -142,6 +143,8 @@ const PaymentMethodSelectionPage = () => {
             </Card>
           </motion.div>
         </div>
+
+        <LinkFinanceiro className="mt-8" />
       </div>
     </Layout>
   );

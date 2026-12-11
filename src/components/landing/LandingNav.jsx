@@ -42,6 +42,12 @@ const LandingNav = () => {
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-4">
+            <a
+              href="/#atendimento"
+              className="text-gray-300 hover:text-white font-medium transition-colors px-2"
+            >
+              Atendimento
+            </a>
             <a 
               href="https://www.instagram.com/metanoiaradicalserra" 
               target="_blank" 
@@ -87,6 +93,13 @@ const LandingNav = () => {
             className="md:hidden bg-black border-b border-white/10 overflow-hidden"
           >
             <div className="px-4 py-6 space-y-4 flex flex-col items-center">
+              <a
+                href="/#atendimento"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="text-gray-300 hover:text-white font-medium"
+              >
+                Atendimento
+              </a>
                <a 
                 href="https://instagram.com" 
                 target="_blank" 
